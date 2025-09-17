@@ -1,19 +1,36 @@
 #include <stdio.h>
 #include <assert.h>
 
-#include "rectangle_arrays.h"
-
-int FindBiggestInt (const int arr[][columns], int sizeY, int sizeX);
+void PrintArr (const int tArr[], int order);
 
 int main ()
 {
-    int arr[lines][columns] = {{10, 0, 0},
+    const int order = 3;
+    int arr[order][order] = {{10, 0, 0},
                              {70, 40, 0},
                              {15, 45, 95}};
 
-    ReadIntArray (arr, lines, columns);
+    int tArr[order * (order + 1) / 2] = {10, 70, 40, 15, 45, 95};
 
-    printf ("Here is your array:\n");
+    printf ("Here is your triangular matrix:\n");
 
-    PrintIntArray (arr, lines, columns);
+    PrintArr (tArr, order);
+}
+
+void PrintArr (const int* tArr, int order)
+{
+    int line = 0, column = 0;
+
+    while (line < order) {
+        while (column <= line) {
+
+            printf ("%d ", tArr[(line + 1) * line / 2 + column]);
+
+            ++column;
+        }
+        column = 0;
+        ++line;
+
+        printf ("\n");
+    }
 }
